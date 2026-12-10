@@ -1,0 +1,56 @@
+.page-head {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 20px;
+}
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin-right: 9px;
+  opacity: .9;
+}
+.stat {
+  background-image: linear-gradient(180deg, #fdfaf4 0%, var(--card) 70%);
+  transition: transform .2s, border-color .2s, box-shadow .2s;
+}
+.stat::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 18px; right: 18px; height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(169,131,70,0));
+  opacity: .65;
+}
+.stat:hover { transform: translateY(-2px); border-color: var(--line-strong); box-shadow: 0 18px 38px -26px rgba(40,34,20,.4); }
+.stat-ic {
+  width: 28px; height: 28px; border-radius: 8px; display: grid; place-items: center;
+  background: var(--gold-wash); color: #7a5c27; flex: none;
+}
+.stat-ic svg { width: 14px; height: 14px; }
+.stat-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.stat-bottom .d { margin-top: 0; max-width: calc(100% - 80px); font-size: 10.5px; line-height: 1.4; }
+.stat-bottom .spark { opacity: .75; flex: none; }
+
+.focus-bar {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  border: 1px solid #e6d6b5; border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+  background: linear-gradient(90deg, #fbf3e2, #fdf9f0);
+  font-size: 12px; color: #6f5423;
+}
+.focus-bar .focus-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px rgba(169,131,70,.16); flex: none; }
+.focus-bar b { font-weight: 800; }
+.focus-bar .btn { margin-left: auto; }
+.focus-bar .xs { color: #8a744a; }
+
+.hero-trust .avatar-row { gap: 5px; }
+.hero-trust .avatar-row .avatar {
+  margin-left: 0; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--paper); font-size: 8.5px; letter-spacing: .02em;
+}
+.site-footer .brand-name { color: var(--text); }
+.site-footer .brand-sub { color: var(--faint); }
+.site-footer .brand-mark { border-color: var(--line-strong); color: var(--gold); }
+
+.stat-grid .stat .v { letter-spacing: -.035em; }
