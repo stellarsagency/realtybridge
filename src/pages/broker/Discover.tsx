@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { ArrowUpRight, Bookmark, MapPin, Search, SlidersHorizontal, Sparkles } from 'lucide-react'
 import { useStore } from '../../store'
 import { ProjectCard } from '../../components/ProjectCard'
+import { Reveal } from '../../components/Reveal'
 import { Empty, Pill, Select } from '../../components/UI'
 import { money, pct } from '../../lib'
 
@@ -114,7 +115,11 @@ export function Discover() {
         <div className="panel"><Empty icon={<SlidersHorizontal size={20} />} title="No developments match" text="Try clearing a filter or widening the commission range." /></div>
       ) : (
         <div className="project-grid">
-          {rows.map((p) => <ProjectCard key={p.id} project={p} />)}
+          {rows.map((p, i) => (
+            <Reveal key={p.id} delay={Math.min(i, 8) * 55}>
+              <ProjectCard project={p} />
+            </Reveal>
+          ))}
         </div>
       )}
 

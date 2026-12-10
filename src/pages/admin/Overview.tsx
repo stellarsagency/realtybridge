@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../../store'
 import { Avatar, Badge, Stat, StatusBadge } from '../../components/UI'
+import { Reveal } from '../../components/Reveal'
 import { AreaChart, Bars } from '../../components/Charts'
 import { useToast } from '../../components/Toast'
 import { ago, date, money } from '../../lib'
@@ -51,36 +52,37 @@ export function AdminOverview() {
       )}
 
       <div className="stat-grid">
-        <Stat
+        <Reveal delay={0}><Stat
           k="Verified developers"
           v={devs.length}
           note={`${state.orgs.filter((o) => o.type === 'developer' && o.status === 'pending').length} awaiting review`}
           icon={<Building2 size={15} />}
           spark={[3, 4, 4, 5, 5, 5, 5, 5]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={70}><Stat
           k="Verified brokers"
           v={brokers.length}
           note={`${state.orgs.filter((o) => o.type === 'broker' && o.status === 'pending').length} awaiting review`}
           icon={<Users size={15} />}
           spark={[5, 6, 7, 8, 9, 10, 10, 10]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={140}><Stat
           k="Live projects"
           v={live.length}
           note={`${money(live.reduce((a, p) => a + p.priceFrom, 0), 'PKR', true)} inventory`}
           icon={<Building2 size={15} />}
           spark={[4, 5, 6, 7, 8, 9, 10, 10]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={210}><Stat
           k="Recurring revenue"
           v={money(mrr, 'PKR', true)}
           note={`+ campaign spend ${money(adRevenue, 'PKR', true)}`}
           icon={<Wallet size={15} />}
           spark={[2, 3, 4, 5, 6, 7, 8, 8]}
-        />
+        /></Reveal>
       </div>
 
+      <Reveal delay={120}>
       <div className="two-col" style={{ marginTop: 18 }}>
         <div className="panel">
           <div className="panel-head">
@@ -109,8 +111,10 @@ export function AdminOverview() {
           </div>
         </div>
       </div>
+      </Reveal>
 
       <div className="section-head"><h2>Queues</h2><span className="xs faint">Oldest first</span></div>
+      <Reveal delay={60}>
       <div className="three-col">
         <div className="panel">
           <div className="panel-head"><div><h3>Partner approvals</h3><div className="sub">{pending.length} waiting</div></div><button className="link xs" onClick={() => navigate('/admin/approvals')}>Open</button></div>
@@ -171,7 +175,9 @@ export function AdminOverview() {
           </div>
         </div>
       </div>
+      </Reveal>
 
+      <Reveal delay={80}>
       <div className="two-col" style={{ marginTop: 4 }}>
         <div>
           <div className="section-head"><h2>Most viewed inventory</h2><button className="link xs" onClick={() => navigate('/admin/users')}>All users</button></div>
@@ -207,6 +213,7 @@ export function AdminOverview() {
           </div>
         </div>
       </div>
+      </Reveal>
     </div>
   )
 }

@@ -1,29 +1,20 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   ArrowRight, ArrowUpRight, Check, Download, Handshake, Lock, MapPin,
-  Megaphone, ShieldCheck, Star, Users,
+  Megaphone, ShieldCheck, Star,
 } from 'lucide-react'
 import { useStore } from '../store'
 import { BrandMark } from '../components/BrandMark'
+import { Reveal, ScrollProgress } from '../components/Reveal'
 import { pct, money } from '../lib'
 
-function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
-  const ref = useRef<HTMLDivElement>(null)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    const node = ref.current
-    if (!node) return
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setSeen(true); io.disconnect() }
-    }, { threshold: 0.12 })
-    io.observe(node)
-    return () => io.disconnect()
-  }, [])
-  return <div ref={ref} className={`reveal ${seen ? 'in' : ''}`} style={{ transitionDelay: `${delay}ms` }}>{children}</div>
-}
-
 const LOGOS = ['Palm Crest', 'Azure Bay', 'Marina Horizon', 'Skyline Gate', 'Desert Bloom']
+
+const STEPS = [
+  { n: '01', icon: <Megaphone size={18} />, title: 'Developers list', text: 'Publish projects with an upfront commission, payment plan and marketing kit. One monthly membership — no per-deal surprises.', link: 'For developers' },
+  { n: '02', icon: <Handshake size={18} />, title: 'Brokers apply', text: 'Discover verified inventory, see the commission before you invest time, and request collaboration in one click.', link: 'For brokers' },
+  { n: '03', icon: <ShieldCheck size={18} />, title: 'Close on-platform', text: 'Chat with contact details masked, present the kit to your client, and keep the full trail in one place.', link: 'How it closes' },
+]
 
 const QUOTES = [
   { text: 'The commission was agreed before we introduced a single client. That changed how our team works.', name: 'Hamza Qureshi', org: 'Crescent Realty · Lahore' },
@@ -40,6 +31,7 @@ export function Landing() {
 
   return (
     <div className="landing">
+      <ScrollProgress />
       <header className="site-nav">
         <div className="landing-brand" style={{ cursor: 'pointer' }} onClick={() => navigate('/')}>
           <div className="brand-mark"><BrandMark /></div>
@@ -136,24 +128,16 @@ export function Landing() {
             </p>
           </div>
           <div className="steps-v2">
-            <div className="step-card">
-              <div className="step-top"><span className="step-num">01</span><div className="step-ic"><Megaphone size={18} /></div></div>
-              <h3>Developers list</h3>
-              <p>Publish projects with an upfront commission, payment plan and marketing kit. One monthly membership — no per-deal surprises.</p>
-              <span className="step-link">For developers <ArrowRight size={13} /></span>
-            </div>
-            <div className="step-card">
-              <div className="step-top"><span className="step-num">02</span><div className="step-ic"><Handshake size={18} /></div></div>
-              <h3>Brokers apply</h3>
-              <p>Discover verified inventory, see the commission before you invest time, and request collaboration in one click.</p>
-              <span className="step-link">For brokers <ArrowRight size={13} /></span>
-            </div>
-            <div className="step-card">
-              <div className="step-top"><span className="step-num">03</span><div className="step-ic"><ShieldCheck size={18} /></div></div>
-              <h3>Close on-platform</h3>
-              <p>Chat with contact details masked, present the kit to your client, and keep the full trail in one place.</p>
-              <span className="step-link">How it closes <ArrowRight size={13} /></span>
-            </div>
+            {STEPS.map((s, i) => (
+              <Reveal key={s.n} delay={i * 90}>
+                <div className="step-card">
+                  <div className="step-top"><span className="step-num">{s.n}</span><div className="step-ic">{s.icon}</div></div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                  <span className="step-link">{s.link} <ArrowRight size={13} /></span>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </section>
       </Reveal>
@@ -254,20 +238,23 @@ export function Landing() {
           </div>
           <div className="testimonial-grid">
             {QUOTES.map((q, i) => (
-              <figure key={q.name} className="quote-card">
-                <div className="row" style={{ gap: 2 }}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={13} fill="var(--gold)" color="var(--gold)" />)}</div>
-                <blockquote>“{q.text}”</blockquote>
-                <figcaption>
-                  <div className={`avatar sm hue-${i + 1}`}>{q.name.split(' ').map((w) => w[0]).join('')}</div>
-                  <div><div className="b sm">{q.name}</div><div className="xs muted">{q.org}</div></div>
-                </figcaption>
-              </figure>
+              <Reveal key={q.name} delay={i * 90}>
+                <figure className="quote-card">
+                  <div className="row" style={{ gap: 2 }}>{[1, 2, 3, 4, 5].map((n) => <Star key={n} size={13} fill="var(--gold)" color="var(--gold)" />)}</div>
+                  <blockquote>“{q.text}”</blockquote>
+                  <figcaption>
+                    <div className={`avatar sm hue-${i + 1}`}>{q.name.split(' ').map((w) => w[0]).join('')}</div>
+                    <div><div className="b sm">{q.name}</div><div className="xs muted">{q.org}</div></div>
+                  </figcaption>
+                </figure>
+              </Reveal>
             ))}
           </div>
         </section>
       </Reveal>
 
-      <section className="dev-band" id="developers">
+      <Reveal>
+        <section className="dev-band" id="developers">
         <div>
           <div className="eyebrow" style={{ color: 'var(--gold-bright)' }}>For developers</div>
           <h2 style={{ marginTop: 12 }}>Reach brokers who already have the client.</h2>
@@ -298,6 +285,7 @@ export function Landing() {
           <div className="xs" style={{ color: '#8d8a80', marginTop: 10 }}>Starter PKR 60,000 · Enterprise PKR 265,000</div>
         </div>
       </section>
+      </Reveal>
 
       <Reveal>
         <section className="final-cta">

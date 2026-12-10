@@ -6,6 +6,7 @@ import {
 } from 'lucide-react'
 import { useStore } from '../../store'
 import { Avatar, Badge, Empty, Stat, StatusBadge } from '../../components/UI'
+import { Reveal } from '../../components/Reveal'
 import { AreaChart, Bars, Progress } from '../../components/Charts'
 import { useToast } from '../../components/Toast'
 import { ago, money, pct } from '../../lib'
@@ -62,36 +63,37 @@ export function DeveloperDashboard() {
       )}
 
       <div className="stat-grid">
-        <Stat
+        <Reveal delay={0}><Stat
           k="Live projects"
           v={<>{live.length} <small>of {projects.length}</small></>}
           note={`${projects.filter((p) => p.status === 'pending').length} in review`}
           icon={<Building2 size={15} />}
           spark={[2, 2, 3, 3, 3, 4, 4, 4]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={70}><Stat
           k="Broker requests"
           v={pending.length}
           note={`${accepted.length} active collaborations`}
           icon={<Inbox size={15} />}
           spark={[1, 2, 1, 3, 2, 4, 3, 5]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={140}><Stat
           k="Commission exposure"
           v={money(live.reduce((a, p) => a + p.priceFrom * p.commission / 100, 0), 'PKR', true)}
           note="on entry prices across live stock"
           icon={<Wallet size={15} />}
           spark={[3, 4, 3, 5, 4, 6, 5, 7]}
-        />
-        <Stat
+        /></Reveal>
+        <Reveal delay={210}><Stat
           k="Campaign reach"
           v={impressions.toLocaleString()}
           note={`${clicks.toLocaleString()} clicks · ${((clicks / Math.max(1, impressions)) * 100).toFixed(1)}% CTR`}
           icon={<Megaphone size={15} />}
           spark={[10, 14, 18, 24, 30, 36, 42, 48]}
-        />
+        /></Reveal>
       </div>
 
+      <Reveal delay={120}>
       <div className="two-col" style={{ marginTop: 18 }}>
         <div className="panel">
           <div className="panel-head">
@@ -121,11 +123,13 @@ export function DeveloperDashboard() {
           </div>
         </div>
       </div>
+      </Reveal>
 
       <div className="section-head">
         <h2>Needs your response</h2>
         <span className="link" onClick={() => navigate('/developer/requests')}>See all requests</span>
       </div>
+      <Reveal delay={60}>
       <div className="panel">
         {pending.length === 0 && <Empty icon={<Inbox size={20} />} title="No pending requests" text="New broker applications will appear here." />}
         {pending.slice(0, 3).map((app) => {
@@ -158,7 +162,9 @@ export function DeveloperDashboard() {
           )
         })}
       </div>
+      </Reveal>
 
+      <Reveal delay={80}>
       <div className="two-col" style={{ marginTop: 8 }}>
         <div>
           <div className="section-head"><h2>Recent broker activity</h2></div>
@@ -200,6 +206,7 @@ export function DeveloperDashboard() {
           </div>
         </div>
       </div>
+      </Reveal>
     </div>
   )
 }

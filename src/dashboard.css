@@ -54,3 +54,63 @@
 .site-footer .brand-mark { border-color: var(--line-strong); color: var(--gold); }
 
 .stat-grid .stat .v { letter-spacing: -.035em; }
+
+/* ============================================================
+   Motion — scroll reveals, page transitions, entrance
+   ============================================================ */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity .72s cubic-bezier(.2, .7, .2, 1),
+    transform .72s cubic-bezier(.2, .7, .2, 1);
+  will-change: opacity, transform;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* keep grid cells aligned when wrapped for reveal */
+.steps-v2 > .reveal,
+.testimonial-grid > .reveal,
+.stat-grid > .reveal,
+.project-grid > .reveal { min-height: 0; }
+.steps-v2 > .reveal > .step-card,
+.testimonial-grid > .reveal > .quote-card,
+.stat-grid > .reveal > .stat,
+.project-grid > .reveal > .project-card { height: 100%; }
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.page { animation: pageIn .48s cubic-bezier(.2, .7, .2, 1) both; }
+
+@keyframes heroUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.hero-v2 .hero-copy > * { animation: heroUp .8s cubic-bezier(.2, .7, .2, 1) both; }
+.hero-v2 .hero-copy > *:nth-child(1) { animation-delay: .04s; }
+.hero-v2 .hero-copy > *:nth-child(2) { animation-delay: .1s; }
+.hero-v2 .hero-copy > *:nth-child(3) { animation-delay: .18s; }
+.hero-v2 .hero-copy > *:nth-child(4) { animation-delay: .26s; }
+.hero-v2 .hero-copy > *:nth-child(5) { animation-delay: .34s; }
+.hero-v2 .hero-copy > *:nth-child(6) { animation-delay: .42s; }
+.hero-v2 .hero-visual { animation: pageIn 1s cubic-bezier(.2, .7, .2, 1) both; animation-delay: .15s; }
+
+/* reading progress */
+.scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-bright));
+  z-index: 120;
+  transition: width .08s linear;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(199, 161, 101, .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .page, .hero-v2 .hero-copy > *, .hero-v2 .hero-visual { animation: none !important; }
+}
